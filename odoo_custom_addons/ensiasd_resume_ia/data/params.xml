@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- API compatible OpenAI : Ollama (local), Groq, OpenAI, etc.
+         Modifiable dans Paramètres > Technique > Paramètres système -->
+    <record id="param_api_url" model="ir.config_parameter">
+        <field name="key">ensiasd_resume_ia.api_url</field>
+        <field name="value">http://localhost:11434/v1/chat/completions</field>
+    </record>
+    <record id="param_api_key" model="ir.config_parameter">
+        <field name="key">ensiasd_resume_ia.api_key</field>
+        <field name="value"></field>
+    </record>
+    <record id="param_model" model="ir.config_parameter">
+        <field name="key">ensiasd_resume_ia.model</field>
+        <field name="value">llama3.1:8b</field>
+    </record>
+</odoo>

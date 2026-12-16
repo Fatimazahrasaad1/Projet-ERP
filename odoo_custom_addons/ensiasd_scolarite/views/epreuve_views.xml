@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_epreuve_list" model="ir.ui.view">
+        <field name="name">ensiasd.epreuve.list</field>
+        <field name="model">ensiasd.epreuve</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="type"/><field name="module_id"/><field name="filiere_id"/>
+                <field name="date_debut"/><field name="date_fin"/><field name="salle"/>
+                <field name="surveillant1_id"/><field name="surveillant2_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_epreuve_form" model="ir.ui.view">
+        <field name="name">ensiasd.epreuve.form</field>
+        <field name="model">ensiasd.epreuve</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="type"/><field name="module_id"/><field name="responsable_id"/></group>
+                        <group><field name="date_debut"/><field name="date_fin"/><field name="salle"/></group>
+                    </group>
+                    <group string="Surveillance">
+                        <field name="surveillant1_id"/><field name="surveillant2_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_epreuve_calendar" model="ir.ui.view">
+        <field name="name">ensiasd.epreuve.calendar</field>
+        <field name="model">ensiasd.epreuve</field>
+        <field name="arch" type="xml">
+            <calendar string="Épreuves" date_start="date_debut" date_stop="date_fin" color="filiere_id">
+                <field name="module_id"/><field name="type"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_epreuve_search" model="ir.ui.view">
+        <field name="name">ensiasd.epreuve.search</field>
+        <field name="model">ensiasd.epreuve</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="module_id"/>
+                <filter name="f_controle" string="Contrôles" domain="[('type','=','controle')]"/>
+                <filter name="f_examen" string="Examens" domain="[('type','=','examen')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_epreuve" model="ir.actions.act_window">
+        <field name="name">Contrôles et examens</field>
+        <field name="res_model">ensiasd.epreuve</field>
+        <field name="view_mode">list,calendar,form</field>
+    </record>
+</odoo>

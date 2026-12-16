@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_module_list" model="ir.ui.view">
+        <field name="name">ensiasd.module.list</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/><field name="name"/><field name="filiere_id"/>
+                <field name="semestre"/><field name="volume_horaire"/><field name="coefficient"/>
+                <field name="responsable_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_module_form" model="ir.ui.view">
+        <field name="name">ensiasd.module.form</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/><field name="name"/><field name="parent_code"/>
+                            <field name="filiere_id"/><field name="semestre"/>
+                        </group>
+                        <group>
+                            <field name="volume_horaire"/><field name="coefficient"/>
+                            <field name="responsable_id"/>
+                        </group>
+                    </group>
+                    <field name="prof_ids" widget="many2many_tags"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_module_search" model="ir.ui.view">
+        <field name="name">ensiasd.module.search</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/><field name="name"/>
+                <group><filter name="g_filiere" string="Filière" context="{'group_by': 'filiere_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_module" model="ir.actions.act_window">
+        <field name="name">Modules</field>
+        <field name="res_model">ensiasd.module</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

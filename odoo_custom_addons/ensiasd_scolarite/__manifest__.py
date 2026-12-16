@@ -1,0 +1,22 @@
+{
+    'name': 'ENSIASD Scolarité',
+    'version': '1.0',
+    'summary': 'Filières, modules, emploi du temps, épreuves et notes',
+    'category': 'Education',
+    'author': 'Equipe ENSIASD',
+    'license': 'LGPL-3',
+    'depends': ['base', 'contacts', 'hr', 'calendar'],
+    'data': [
+        'security/groups.xml',
+        'security/ir.access.csv',
+        'views/filiere_views.xml',
+        'views/module_views.xml',
+        'views/seance_views.xml',
+        'views/epreuve_views.xml',
+        'views/note_views.xml',
+        'views/partner_employee_views.xml',
+        'views/menus.xml',
+    ],
+    'application': True,
+    'installable': True,
+}

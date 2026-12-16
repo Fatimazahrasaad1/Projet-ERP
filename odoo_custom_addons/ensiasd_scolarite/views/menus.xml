@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Scolarité ENSIASD" sequence="10"
+              groups="group_admin,group_prof,group_etudiant,group_direction"/>
+    <menuitem id="menu_etudiants" name="Étudiants" parent="menu_root" action="action_etudiants" sequence="10"/>
+    <menuitem id="menu_profs" name="Professeurs" parent="menu_root" action="action_professeurs" sequence="20"/>
+    <menuitem id="menu_filieres" name="Filières" parent="menu_root" action="action_filiere" sequence="30"/>
+    <menuitem id="menu_modules" name="Modules" parent="menu_root" action="action_module" sequence="40"/>
+    <menuitem id="menu_seances" name="Emploi du temps" parent="menu_root" action="action_seance" sequence="50"/>
+    <menuitem id="menu_epreuves" name="Contrôles et examens" parent="menu_root" action="action_epreuve" sequence="60"/>
+    <menuitem id="menu_notes" name="Notes" parent="menu_root" action="action_note" sequence="70"/>
+</odoo>

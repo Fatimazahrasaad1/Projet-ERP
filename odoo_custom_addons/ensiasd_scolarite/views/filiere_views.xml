@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_filiere_list" model="ir.ui.view">
+        <field name="name">ensiasd.filiere.list</field>
+        <field name="model">ensiasd.filiere</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/><field name="name"/><field name="semestre"/>
+                <field name="annee"/><field name="effectif"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_filiere_form" model="ir.ui.view">
+        <field name="name">ensiasd.filiere.form</field>
+        <field name="model">ensiasd.filiere</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="code"/><field name="name"/></group>
+                        <group><field name="semestre"/><field name="annee"/><field name="effectif"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Modules"><field name="module_ids"/></page>
+                        <page string="Étudiants"><field name="student_ids"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_filiere" model="ir.actions.act_window">
+        <field name="name">Filières</field>
+        <field name="res_model">ensiasd.filiere</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

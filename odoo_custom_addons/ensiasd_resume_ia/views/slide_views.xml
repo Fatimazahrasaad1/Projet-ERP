@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_slide_form_resume" model="ir.ui.view">
+        <field name="name">slide.slide.form.resume.ia</field>
+        <field name="model">slide.slide</field>
+        <field name="inherit_id" ref="website_slides.view_slide_slide_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Résumé IA du cours">
+                    <field name="module_id"/>
+                    <button name="action_generate_resume" type="object"
+                            string="Générer le résumé" class="btn-primary"/>
+                    <field name="resume_date"/>
+                    <field name="resume_modele"/>
+                    <field name="resume_ia" nolabel="1" colspan="2"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_slide_resume_list" model="ir.ui.view">
+        <field name="name">slide.slide.list.resume.ia</field>
+        <field name="model">slide.slide</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="module_id"/>
+                <field name="resume_date"/><field name="resume_modele"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_resumes_ia" model="ir.actions.act_window">
+        <field name="name">Résumés IA</field>
+        <field name="res_model">slide.slide</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('resume_ia', '!=', False)]</field>
+    </record>
+
+    <menuitem id="menu_resumes_ia" name="Résumés IA"
+              parent="ensiasd_scolarite.menu_root" action="action_resumes_ia" sequence="80"/>
+</odoo>

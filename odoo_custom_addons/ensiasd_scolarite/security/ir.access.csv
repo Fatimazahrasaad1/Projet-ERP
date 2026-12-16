@@ -1,0 +1,21 @@
+id,name,model_id,group_id/id,operation,domain
+acc_filiere_admin,filiere admin,ensiasd.filiere,group_admin,crud,
+acc_filiere_prof,filiere prof,ensiasd.filiere,group_prof,r,
+acc_filiere_etu,filiere etu,ensiasd.filiere,group_etudiant,r,
+acc_filiere_dir,filiere dir,ensiasd.filiere,group_direction,r,
+acc_module_admin,module admin,ensiasd.module,group_admin,crud,
+acc_module_prof,module prof,ensiasd.module,group_prof,r,
+acc_module_etu,module etu,ensiasd.module,group_etudiant,r,
+acc_module_dir,module dir,ensiasd.module,group_direction,r,
+acc_seance_admin,seance admin,ensiasd.seance,group_admin,crud,
+acc_seance_prof,seance prof,ensiasd.seance,group_prof,r,
+acc_seance_etu,seance etu,ensiasd.seance,group_etudiant,r,
+acc_seance_dir,seance dir,ensiasd.seance,group_direction,r,
+acc_epreuve_admin,epreuve admin,ensiasd.epreuve,group_admin,crud,
+acc_epreuve_prof,epreuve prof,ensiasd.epreuve,group_prof,r,
+acc_epreuve_etu,epreuve etu,ensiasd.epreuve,group_etudiant,r,
+acc_epreuve_dir,epreuve dir,ensiasd.epreuve,group_direction,r,
+acc_note_admin,note admin,ensiasd.note,group_admin,crud,
+acc_note_prof,note prof (ses modules),ensiasd.note,group_prof,cru,"[('module_id.prof_ids.user_id', 'in', [user.id])]"
+acc_note_etu,note etudiant (ses notes),ensiasd.note,group_etudiant,r,"[('student_id.user_ids', 'in', [user.id])]"
+acc_note_dir,note direction,ensiasd.note,group_direction,r,

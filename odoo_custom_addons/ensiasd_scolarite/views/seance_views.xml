@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_seance_list" model="ir.ui.view">
+        <field name="name">ensiasd.seance.list</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="jour"/><field name="h_debut" widget="float_time"/>
+                <field name="h_fin" widget="float_time"/><field name="module_id"/>
+                <field name="prof_id"/><field name="salle"/><field name="type"/><field name="groupe"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_seance_form" model="ir.ui.view">
+        <field name="name">ensiasd.seance.form</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="module_id"/><field name="prof_id"/><field name="type"/><field name="groupe"/></group>
+                        <group><field name="jour"/><field name="h_debut" widget="float_time"/>
+                            <field name="h_fin" widget="float_time"/><field name="salle"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_seance_search" model="ir.ui.view">
+        <field name="name">ensiasd.seance.search</field>
+        <field name="model">ensiasd.seance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="module_id"/><field name="prof_id"/><field name="salle"/>
+                <group>
+                    <filter name="g_jour" string="Jour" context="{'group_by': 'jour'}"/>
+                    <filter name="g_prof" string="Professeur" context="{'group_by': 'prof_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_seance" model="ir.actions.act_window">
+        <field name="name">Emploi du temps</field>
+        <field name="res_model">ensiasd.seance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

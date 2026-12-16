@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_ensiasd" model="ir.ui.view">
+        <field name="name">res.partner.form.ensiasd</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Scolarité" name="ensiasd_scolarite">
+                    <group>
+                        <group>
+                            <field name="is_student"/><field name="cne"/><field name="sexe"/>
+                        </group>
+                        <group>
+                            <field name="date_naissance"/><field name="filiere_id"/><field name="groupe"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_form_ensiasd" model="ir.ui.view">
+        <field name="name">hr.employee.form.ensiasd</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Professeur" name="ensiasd_prof">
+                    <group>
+                        <field name="code_prof"/><field name="grade"/><field name="bureau"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_etudiants" model="ir.actions.act_window">
+        <field name="name">Étudiants</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_student', '=', True)]</field>
+        <field name="context">{'default_is_student': True}</field>
+    </record>
+    <record id="action_professeurs" model="ir.actions.act_window">
+        <field name="name">Professeurs</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('code_prof', '!=', False)]</field>
+    </record>
+</odoo>
